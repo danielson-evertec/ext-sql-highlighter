@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "SQL Keyword Highlighter",
+  "version": "1.0",
+  "description": "Destaca palavras reservadas SQL na interface Tarefas DBA quando ativado.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": ["<all_urls>"]
+}
