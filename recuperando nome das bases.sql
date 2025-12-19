@@ -70,9 +70,9 @@ where  entidade in (
 	BDados
 	BDprocesso
 	bdseguridade
-
+  bdpagamento
 */
-DECLARE @nomeBanco VARCHAR(50) SET @nomeBanco = 'BDprocesso';
+DECLARE @nomeBanco VARCHAR(50) SET @nomeBanco = 'bdpagamento';
 
 drop table if exists #massa
 create table #massa (
