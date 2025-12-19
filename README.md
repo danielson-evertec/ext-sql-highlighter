@@ -9,4 +9,5 @@ Instruções rápidas para testar a extensão (Chrome/Edge):
 Observações:
 - O estado (ativado/desativado) é salvo usando chrome.storage.sync.
 - Se o conteúdo for carregado dinamicamente, a extensão tenta aplicar o destaque em tentativas sucessivas enquanto o elemento não estiver presente.
+- A cor do destaque pode ser escolhida no popup (valor padrão `#0b5394`).
 - Posso ajustar a lista de palavras ou a cor do destaque se desejar (informe as preferências).

@@ -3,19 +3,26 @@
     var reserved = ['SELECT','INSERT','UPDATE','DELETE','FROM','WHERE','JOIN','INNER','LEFT','RIGHT','FULL','OUTER','ON','GROUP','BY','ORDER','HAVING','AS','AND','OR','NOT','INTO','VALUES','SET','CREATE','ALTER','DROP','TRUNCATE','UNION','DISTINCT','TOP','LIMIT','LIKE','IS','NULL','EXISTS','CASE','WHEN','THEN','ELSE','END','BETWEEN','PRIMARY','KEY','FOREIGN','INDEX'];
     var keywordsRegex = new RegExp('\\b(' + reserved.join('|') + ')\\b', 'gi');
 
+    var currentColor = '#0b5394';
+
+    function ensureStyle(color) {
+        var style = document.getElementById('sql-keyword-style');
+        if (!style) {
+            style = document.createElement('style');
+            style.id = 'sql-keyword-style';
+            document.head.appendChild(style);
+        }
+        style.textContent = '.sql-keyword{color:' + color + ';font-weight:700;padding:0 2px;border-radius:2px;}';
+    }
+
     function highlightSqlKeywords(el) {
         if (!el) return;
         // grava texto original para permitir desfazer
         if (!el.dataset.originalText) el.dataset.originalText = el.textContent;
         var text = el.textContent;
         var html = text.replace(keywordsRegex, function (m) { return '<span class="sql-keyword">' + m + '</span>'; });
-        // injeta estilo local (evita colis�o com a p�gina)
-        if (!document.getElementById('sql-keyword-style')) {
-            var style = document.createElement('style');
-            style.id = 'sql-keyword-style';
-            style.textContent = '.sql-keyword{color:#0000FF;font-weight:700;padding:0 2px;border-radius:2px;}';
-            document.head.appendChild(style);
-        }
+        // aplica estilo atual antes de inserir as tags
+        ensureStyle(currentColor);
         el.innerHTML = html;
     }
 
@@ -67,6 +74,10 @@
         if (changes.sqlHighlighterEnabled) {
             waitForElementsAndApply(changes.sqlHighlighterEnabled.newValue);
         }
+        if (changes.sqlHighlightColor) {
+            currentColor = changes.sqlHighlightColor.newValue;
+            ensureStyle(currentColor);
+        }
     });
 
     // aceita mensagens diretas do popup
@@ -74,5 +85,15 @@
         if (msg && msg.type === 'toggle') {
             waitForElementsAndApply(msg.enabled);
         }
+        if (msg && msg.type === 'color') {
+            currentColor = msg.color;
+            ensureStyle(currentColor);
+        }
+    });
+
+    // pega também a cor inicial (padr�o)
+    chrome.storage.sync.get({ sqlHighlighterEnabled: false, sqlHighlightColor: '#0b5394' }, function (res) {
+        currentColor = res.sqlHighlightColor || currentColor;
+        waitForElementsAndApply(res.sqlHighlighterEnabled);
     });
 })();

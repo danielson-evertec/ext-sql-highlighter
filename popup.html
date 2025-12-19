@@ -13,6 +13,12 @@
 <body>
   <h4>SQL Keyword Highlighter</h4>
   <label><input type="checkbox" id="toggle"> Ativar destaque</label>
+  <label style="margin-top:8px;display:flex;align-items:center;gap:8px">
+    <span>Cor:</span>
+    <input type="color" id="colorPicker" value="#0b5394">
+    <input type="text" id="colorVal" readonly style="width:80px;margin-left:8px;border:none;background:transparent">
+    <span id="colorSample" style="display:inline-block;width:16px;height:16px;border:1px solid #ccc;margin-left:8px;border-radius:2px"></span>
+  </label>
   <p id="status"></p>
   <script src="popup.js"></script>
 </body>
