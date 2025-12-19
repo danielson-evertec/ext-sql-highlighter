@@ -1,6 +1,10 @@
 (function () {
     // Lista de palavras reservadas (pode ajustar se quiser mais)
-    var reserved = ['SELECT','INSERT','UPDATE','DELETE','FROM','WHERE','JOIN','INNER','LEFT','RIGHT','FULL','OUTER','ON','GROUP','BY','ORDER','HAVING','AS','AND','OR','NOT','INTO','VALUES','SET','CREATE','ALTER','DROP','TRUNCATE','UNION','DISTINCT','TOP','LIMIT','LIKE','IS','NULL','EXISTS','CASE','WHEN','THEN','ELSE','END','BETWEEN','PRIMARY','KEY','FOREIGN','INDEX'];
+    var reserved = [
+      'SELECT','INSERT','UPDATE','DELETE','FROM','WHERE','JOIN','INNER','LEFT','RIGHT','FULL','OUTER','ON','GROUP','BY','ORDER','HAVING','AS','AND','OR','NOT','INTO','VALUES','SET','CREATE','ALTER','DROP','TRUNCATE','UNION','DISTINCT','TOP','LIMIT','LIKE','IS','NULL','EXISTS','CASE','WHEN','THEN','ELSE','END','BETWEEN','PRIMARY','KEY','FOREIGN','INDEX'
+    , 'BDSeg_Prebeg','BDSeg_PrevindusNovo','BDSeg_Unisys','BDSeg_Funbep','BDSeg_WEGNovo','BDSeg_funepp','BDseg_Unileverprev','BDSeg_SCANIA','bdseg_prhosper','BDSeg_Brahma','BDSeg_Novartis','BDSeg_BoticarioPrev','BDSeg_ItausaNovo','BDSeg_FordNovo','BDSeg_Visteon','BDSeg_VisaoPrev','BDSeg_EnerPrev','BDSeg_ItauFM','BDSeg_SaoBernardo','BDSeg_MBPrev','BDSeg_ItauBank','BDSeg_ItauBanco','BDSeg_Multipla','BDSeg_BaNorte','BDSeg_UBB','BDSeg_AbrilNovo','BDSeg_GM_Net','BDSeg_promon','BDSeg_ItaubancoPPU','BDSeg_ItaubancoBDCD','BDSeg_BFPP','BDSeg_IBM','BDSeg_ItauBanco002','BDSeg_ItauBancoCD','BDSeg_ItauBancoFranPrev','BDSeg_ItauBancoLAM','BDSeg_ItauBancoRedeCardCD','BDSeg_ItauBancoCitiPrevi','BDSeg_Viva','BDSeg_Citi','BDSeg_Libertas','BDSeg_Usiminas','BDSeg_Elos','BDSeg_MetLife','BDSeg_FUSAN','BDSeg_Centrus','BDSeg_ECOS','BDSeg_SEBRAE','BDSeg_PrevemeII','BDSeg_CAPEF','BDSeg_MULTICOOP','BDSeg_SantanderPrevi', 'BDSeg_eletros'
+    , 'BDadosPrebeg','BDadosPrevindus','BDadosUnisys','BDadosFunbep','BDadosWeg','BDadosFunepp','BDadosUnileverPrev','BDadosSCANIA','BDadosPrhosper','BDadosAmbev','BDadosNovartis','BDadosBoticarioPrev','BDadosItausa','BDadosFord','BDadosVisteon','BDadosVisaoPrev','BDadosEnerPrev','BDadosItauFM','BDadosSaoBernardo','BDadosMBPrev','BDadosItauBank','BDadosItauBanco','BDadosMultipla','BDadosBaNorte','BDadosUBB','BDadosAbril','BDadosGM_Net','BDadosPromon','BDadosItaubancoPPU','BDadosItaubancoBDCD','BDadosBFPP','BDadosIBM','BDadosItauBanco002','BDadosItauBancoCD','BDadosItauBancoFranPrev','BDadosItauBancoLAM','BDadosItauBancoRedeCardCD','BDadosItauBancoCitiPrevi','BdadosViva','BDadosCiti','BDadosLibertas','BDadosUsiminas','BDadosElos','BDadosMetLife','BDadosFUSAN','BDadosCentrus','BDadosECOS','BDadosSEBRAE','BDadosPrevemeII','BDadosCAPEF','BDadosMULTICOOP','BDadosSantanderPrevi','BDadosEletros'
+    , 'BDadosPrebegProcesso', 'BDadosPrevindusProcesso', 'BDadosUnisysProcesso', 'BDadosFunbepProcesso', 'BDadosWEGProcesso', 'BDadosFuneppProcesso', 'BDadosUnileverPrevProcesso', 'BDadosSCANIAProcesso', 'BDadosPrhosperProcesso', 'BDadosAmbevProcesso', 'BDadosNovartisProcesso', 'BDadosBoticarioPrevProcesso', 'BDadosItausaProcesso', 'BDadosFordProcesso', 'BDadosVisteonProcesso', 'BDadosVisaoPrevProcesso', 'BDadosEnerPrevProcesso', 'BDadosItauFMProcesso', 'BDadosSaoBernardoProcesso', 'BDadosMBPrevProcesso', 'BDadosItauBankProcesso', 'BDadosItauBancoProcesso', 'BDadosMultiplaProcesso', 'BDadosBaNorteProcesso', 'BDadosUBBProcesso', 'BDadosAbrilProcesso', 'BDadosGM_NetProcesso', 'BDadosPromonProcesso', 'BDadosItaubancoPPUProcesso', 'BDadosItaubancoBDCDProcesso', 'BDadosBFPPProcesso', 'BDadosIBMProcesso', 'BDadosItauBanco002Processo', 'BDadosItauBancoCDProcesso', 'BDadosItauBancoFranPrevProcesso', 'BDadosItauBancoLAMProcesso', 'BDadosItauBancoRedeCardCDProcesso', 'BDadosItauBancoCitiPreviProcesso', 'BDadosVivaProcesso', 'BDadosCitiProcesso', 'BDadosLibertasProcesso', 'BDadosUsiminasProcesso', 'BDadosElosProcesso', 'BDadosMetLifeProcesso', 'BDadosFUSANProcesso', 'BDadosCentrusProcesso', 'BDadosECOSProcesso', 'BDadosSEBRAEProcesso', 'BDadosPrevemeIIProcesso', 'BDadosCAPEFProcesso', 'BDadosMULTICOOPProcesso', 'BDadosSantanderPreviProcesso', 'BDadosEletrosProcesso'];
     var keywordsRegex = new RegExp('\\b(' + reserved.join('|') + ')\\b', 'gi');
 
     var currentColor = '#0b5394';
@@ -64,19 +68,114 @@
         tryOnce();
     }
 
+    // Determine se estamos no site alvo (http://sistemas/Script)
+    var isScriptSite = (location.hostname === 'sistemas' || location.host === 'sistemas') && location.pathname.indexOf('/Script') !== -1;
+
+    // injeta um botão/site-control no próprio site (apenas quando isScriptSite)
+    function injectSiteControl() {
+        if (!isScriptSite) return;
+        if (document.getElementById('sql-page-control')) return;
+        var container = document.createElement('div');
+        container.id = 'sql-page-control';
+        container.innerHTML = '<button id="sql-page-toggle" title="Ativa/Desativa destaque">Ativar destaque</button>' +
+                              '<input type="color" id="sql-page-color" title="Escolher cor" style="margin-left:8px;vertical-align:middle">' +
+                              '<span id="sql-page-sample" style="display:inline-block;width:14px;height:14px;border:1px solid #ccc;margin-left:8px;border-radius:2px;vertical-align:middle"></span>';
+        var style = document.createElement('style');
+        style.id = 'sql-page-control-style';
+        style.textContent = '#sql-page-control{position:fixed;right:18px;bottom:18px;z-index:2147483647;background:#fff;border:1px solid #ddd;padding:8px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.15);font-family:Arial, sans-serif;font-size:12px}' +
+                            '#sql-page-control button{background:#0b5394;color:#fff;border:none;padding:6px 8px;border-radius:4px;cursor:pointer}' +
+                            '#sql-page-control input[type=color]{width:34px;height:26px;padding:0;border:0;background:transparent;cursor:pointer}';
+        document.head.appendChild(style);
+        document.body.appendChild(container);
+
+        var btn = document.getElementById('sql-page-toggle');
+        var colorInput = document.getElementById('sql-page-color');
+        var sample = document.getElementById('sql-page-sample');
+
+        btn.addEventListener('click', function () {
+            chrome.storage.sync.get({ sqlHighlighterEnabled: false }, function (res) {
+                var next = !res.sqlHighlighterEnabled;
+                chrome.storage.sync.set({ sqlHighlighterEnabled: next }, function () {
+                    apply(next);
+                    updateSiteControlUI(next, currentColor);
+                });
+            });
+        });
+
+        colorInput.addEventListener('input', function () {
+            var color = colorInput.value;
+            chrome.storage.sync.set({ sqlHighlightColor: color }, function () {
+                currentColor = color;
+                ensureStyle(currentColor);
+                updateSiteControlUI(null, currentColor);
+            });
+        });
+
+        // inicializa valores
+        chrome.storage.sync.get({ sqlHighlightColor: currentColor, sqlHighlighterEnabled: false }, function (res) {
+            currentColor = res.sqlHighlightColor || currentColor;
+            colorInput.value = currentColor;
+            sample.style.backgroundColor = currentColor;
+            updateSiteControlUI(res.sqlHighlighterEnabled, currentColor);
+        });
+    }
+
+    function updateSiteControlUI(enabled, color) {
+        var btn = document.getElementById('sql-page-toggle');
+        var colorInput = document.getElementById('sql-page-color');
+        var sample = document.getElementById('sql-page-sample');
+        if (!btn) return;
+        if (enabled !== null && enabled !== undefined) {
+            btn.textContent = enabled ? 'Desativar destaque' : 'Ativar destaque';
+            btn.style.background = enabled ? '#c0392b' : '#0b5394';
+        }
+        if (color) {
+            colorInput.value = color;
+            sample.style.backgroundColor = color;
+        }
+    }
+
+    // tenta aplicar quando o elemento aparecer (caso o HTML seja carregado depois) e também injeta controle do site se aplicável
+    function waitForElementsAndApply(enabled) {
+        var tries = 0;
+        function tryOnce() {
+            var el = document.getElementById('ctl00_ContentPlaceHolder1_grdTarefaDetails_CodeHighlighter1') || document.querySelector('#ctl00_ContentPlaceHolder1_grdTarefaDetails_CodeHighlighter1');
+            var el2 = document.getElementById('ctl00_ContentPlaceHolder1_grdTarefaDetails_CodeHighlighter2') || document.querySelector('#ctl00_ContentPlaceHolder1_grdTarefaDetails_CodeHighlighter2');
+            if (el || el2) {
+                apply(enabled);
+                // injeta o botão do site se estivermos no host correto
+                if (isScriptSite) injectSiteControl();
+            } else if (tries < 20) {
+                tries++;
+                setTimeout(tryOnce, 300);
+            } else {
+                // remove controle do site se o elemento não estiver presente
+                var existing = document.getElementById('sql-page-control');
+                if (existing) existing.remove();
+                var style = document.getElementById('sql-page-control-style'); if (style) style.remove();
+            }
+        }
+        tryOnce();
+    }
+
     // inicializa com o estado salvo
-    chrome.storage.sync.get({ sqlHighlighterEnabled: false }, function (res) {
+    chrome.storage.sync.get({ sqlHighlighterEnabled: false, sqlHighlightColor: currentColor }, function (res) {
+        currentColor = res.sqlHighlightColor || currentColor;
+        ensureStyle(currentColor);
+        if (isScriptSite) injectSiteControl();
         waitForElementsAndApply(res.sqlHighlighterEnabled);
     });
 
-    // responde a mudan�as de storage
+    // responde a mudan as de storage
     chrome.storage.onChanged.addListener(function (changes) {
         if (changes.sqlHighlighterEnabled) {
             waitForElementsAndApply(changes.sqlHighlighterEnabled.newValue);
+            updateSiteControlUI(changes.sqlHighlighterEnabled.newValue, currentColor);
         }
         if (changes.sqlHighlightColor) {
             currentColor = changes.sqlHighlightColor.newValue;
             ensureStyle(currentColor);
+            updateSiteControlUI(null, currentColor);
         }
     });
 
@@ -84,16 +183,12 @@
     chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
         if (msg && msg.type === 'toggle') {
             waitForElementsAndApply(msg.enabled);
+            updateSiteControlUI(msg.enabled, currentColor);
         }
         if (msg && msg.type === 'color') {
             currentColor = msg.color;
             ensureStyle(currentColor);
+            updateSiteControlUI(null, currentColor);
         }
-    });
-
-    // pega também a cor inicial (padr�o)
-    chrome.storage.sync.get({ sqlHighlighterEnabled: false, sqlHighlightColor: '#0b5394' }, function (res) {
-        currentColor = res.sqlHighlightColor || currentColor;
-        waitForElementsAndApply(res.sqlHighlighterEnabled);
     });
 })();
